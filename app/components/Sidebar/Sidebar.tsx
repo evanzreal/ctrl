@@ -2,54 +2,81 @@
 import { useState, useEffect } from "react";
 import { usePomodoroStore } from "@/app/store/usePomodoroStore";
 import { useThemeStore, THEMES } from "@/app/store/useThemeStore";
+import { useWorkspaceStore, WORKSPACES } from "@/app/store/useWorkspaceStore";
 import styles from "./Sidebar.module.css";
 
+const ALL_WIDGETS = ["Clock", "Pomodoro", "Tasks", "Notes", "Habits", "Quote", "Quick Links", "Countdown", "Ambient"];
+const WIDGET_IDS   = ["clock", "pomodoro", "tasks", "notes", "habits", "quote", "quicklinks", "countdown", "ambient"];
+
 export function Sidebar() {
-  const [collapsed, setCollapsed] = useState(false);
+  const [widgetsOpen, setWidgetsOpen] = useState(false);
   const { running, isBreak } = usePomodoroStore();
-  const { activeId, setTheme } = useThemeStore();
+  const { activeId: themeId, setTheme } = useThemeStore();
+  const { activeId: wsId, sidebarHidden, setWorkspace, toggleSidebar } = useWorkspaceStore();
+
+  const activeWs = WORKSPACES.find((w) => w.id === wsId)!;
+  const visibleSet = activeWs.visibleWidgets ? new Set(activeWs.visibleWidgets) : null;
 
   // Apply saved theme on mount
   useEffect(() => {
-    const theme = THEMES.find((t) => t.id === activeId);
+    const theme = THEMES.find((t) => t.id === themeId);
     if (theme) {
       document.documentElement.style.setProperty("--accent", theme.accent);
       document.documentElement.style.setProperty("--accent-dim", theme.accentDim);
       document.documentElement.style.setProperty("--accent-glow", theme.accentGlow);
     }
-  }, [activeId]);
+  }, [themeId]);
 
   const pomoDotColor = running ? (isBreak ? "#f59e0b" : "var(--accent)") : "#2a2a2a";
   const pomoText = running ? (isBreak ? "On break" : "In focus") : "Timer idle";
 
   return (
-    <aside className={[styles.sidebar, collapsed ? styles.collapsed : ""].join(" ")}>
+    <aside className={[styles.sidebar, sidebarHidden ? styles.hidden : ""].join(" ")}>
       <div className={styles.logo}>
-        <div className={styles.logoMark} onClick={() => setCollapsed((c) => !c)} title="Toggle sidebar">
-          CT
-        </div>
+        <div className={styles.logoMark} title="CTRL">CT</div>
         <span className={styles.logoName}>CTRL</span>
+        <button className={styles.collapseBtn} onClick={toggleSidebar} title="Esconder sidebar">‹</button>
       </div>
 
       <div className={styles.section}>
         <div className={styles.sectionLabel}>Workspaces</div>
-        <div className={`${styles.navItem} ${styles.active}`}>
-          Base Camp
-          <div className={styles.dot} />
-        </div>
-        <div className={styles.navItem} style={{ opacity: 0.3, cursor: "not-allowed" }}>
-          Deep Work
-          <div className={styles.dot} />
-        </div>
+        {WORKSPACES.map((ws) => (
+          <div
+            key={ws.id}
+            className={[styles.navItem, wsId === ws.id ? styles.active : ""].join(" ")}
+            onClick={() => setWorkspace(ws.id)}
+          >
+            {ws.name}
+            <div className={styles.dot} />
+          </div>
+        ))}
       </div>
 
       <div className={styles.divider} />
 
       <div className={styles.section}>
-        <div className={styles.sectionLabel}>Widgets</div>
-        {["Clock", "Pomodoro", "Tasks", "Notes", "Habits", "Quote", "Quick Links", "Countdown", "Ambient"].map((w) => (
-          <div key={w} className={`${styles.navItem} ${styles.active}`}>{w}</div>
-        ))}
+        <div
+          className={styles.accordionHeader}
+          onClick={() => setWidgetsOpen((o) => !o)}
+        >
+          <span className={styles.sectionLabel} style={{ margin: 0 }}>Widgets</span>
+          <span className={[styles.chevron, widgetsOpen ? styles.chevronOpen : ""].join(" ")}>›</span>
+        </div>
+        {widgetsOpen && (
+          <div className={styles.widgetList}>
+            {ALL_WIDGETS.map((w, i) => {
+              const isActive = visibleSet ? visibleSet.has(WIDGET_IDS[i]) : true;
+              return (
+                <div
+                  key={w}
+                  className={[styles.navItem, isActive ? styles.active : styles.inactive].join(" ")}
+                >
+                  {w}
+                </div>
+              );
+            })}
+          </div>
+        )}
       </div>
 
       <div className={styles.bottom}>
@@ -59,7 +86,7 @@ export function Sidebar() {
             {THEMES.map((t) => (
               <div
                 key={t.id}
-                className={[styles.themeDot, activeId === t.id ? styles.activeTheme : ""].join(" ")}
+                className={[styles.themeDot, themeId === t.id ? styles.activeTheme : ""].join(" ")}
                 style={{ background: t.accent }}
                 onClick={() => setTheme(t.id)}
                 title={t.label}

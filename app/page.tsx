@@ -3,6 +3,7 @@ import { useState, useEffect } from "react";
 import dynamic from "next/dynamic";
 import { Sidebar } from "@/app/components/Sidebar/Sidebar";
 import { FocusMode } from "@/app/components/widgets/FocusMode";
+import { useWorkspaceStore } from "@/app/store/useWorkspaceStore";
 import styles from "./page.module.css";
 
 const WidgetGrid = dynamic(
@@ -12,6 +13,7 @@ const WidgetGrid = dynamic(
 
 export default function Home() {
   const [focusMode, setFocusMode] = useState(false);
+  const { sidebarHidden, toggleSidebar } = useWorkspaceStore();
 
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
@@ -28,6 +30,14 @@ export default function Home() {
   return (
     <div className={styles.app}>
       <Sidebar />
+
+      {/* Tab flutuante que aparece quando a sidebar está escondida */}
+      {sidebarHidden && (
+        <button className={styles.sidebarTab} onClick={toggleSidebar} title="Abrir sidebar">
+          ›
+        </button>
+      )}
+
       <WidgetGrid />
       {focusMode && <FocusMode onClose={() => setFocusMode(false)} />}
     </div>
