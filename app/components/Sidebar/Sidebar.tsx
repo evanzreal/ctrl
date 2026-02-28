@@ -11,21 +11,23 @@ const WIDGET_IDS   = ["clock", "pomodoro", "tasks", "notes", "habits", "quote", 
 export function Sidebar() {
   const [widgetsOpen, setWidgetsOpen] = useState(false);
   const { running, isBreak } = usePomodoroStore();
-  const { activeId: themeId, setTheme } = useThemeStore();
+  const { activeId: themeId, colorMode, setTheme, toggleColorMode } = useThemeStore();
   const { activeId: wsId, sidebarHidden, setWorkspace, toggleSidebar } = useWorkspaceStore();
 
   const activeWs = WORKSPACES.find((w) => w.id === wsId)!;
   const visibleSet = activeWs.visibleWidgets ? new Set(activeWs.visibleWidgets) : null;
 
-  // Apply saved theme on mount
+  // Restore theme + color mode on mount
   useEffect(() => {
+    document.documentElement.setAttribute("data-mode", colorMode);
     const theme = THEMES.find((t) => t.id === themeId);
     if (theme) {
-      document.documentElement.style.setProperty("--accent", theme.accent);
-      document.documentElement.style.setProperty("--accent-dim", theme.accentDim);
-      document.documentElement.style.setProperty("--accent-glow", theme.accentGlow);
+      const v = theme[colorMode];
+      document.documentElement.style.setProperty("--accent",      v.accent);
+      document.documentElement.style.setProperty("--accent-dim",  v.accentDim);
+      document.documentElement.style.setProperty("--accent-glow", v.accentGlow);
     }
-  }, [themeId]);
+  }, [themeId, colorMode]);
 
   const pomoDotColor = running ? (isBreak ? "#f59e0b" : "var(--accent)") : "#2a2a2a";
   const pomoText = running ? (isBreak ? "On break" : "In focus") : "Timer idle";
@@ -82,16 +84,25 @@ export function Sidebar() {
       <div className={styles.bottom}>
         <div>
           <div className={styles.themeSection}>THEME</div>
-          <div className={styles.themePicker}>
-            {THEMES.map((t) => (
-              <div
-                key={t.id}
-                className={[styles.themeDot, themeId === t.id ? styles.activeTheme : ""].join(" ")}
-                style={{ background: t.accent }}
-                onClick={() => setTheme(t.id)}
-                title={t.label}
-              />
-            ))}
+          <div className={styles.themeRow}>
+            <div className={styles.themePicker}>
+              {THEMES.map((t) => (
+                <div
+                  key={t.id}
+                  className={[styles.themeDot, themeId === t.id ? styles.activeTheme : ""].join(" ")}
+                  style={{ background: t[colorMode].accent }}
+                  onClick={() => setTheme(t.id)}
+                  title={t.label}
+                />
+              ))}
+            </div>
+            <button
+              className={styles.modeToggle}
+              onClick={toggleColorMode}
+              title={colorMode === "dark" ? "Mudar para light mode" : "Mudar para dark mode"}
+            >
+              {colorMode === "dark" ? "☀" : "●"}
+            </button>
           </div>
         </div>
 

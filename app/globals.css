@@ -5,6 +5,7 @@
 }
 
 :root {
+  /* dark mode (default) */
   --bg: #080808;
   --surface: #0f0f0f;
   --surface2: #141414;
@@ -20,6 +21,20 @@
   --amber: #f59e0b;
   --mono: var(--font-mono, monospace);
   --sans: var(--font-sans, sans-serif);
+}
+
+/* light mode */
+[data-mode="light"] {
+  --bg: #f2f2f0;
+  --surface: #ffffff;
+  --surface2: #e8e8e6;
+  --border: #dcdcd8;
+  --border2: #c8c8c4;
+  --text: #1a1a1a;
+  --text-dim: #777;
+  --text-muted: #bbb;
+  --red: #d93636;
+  --amber: #c2700a;
 }
 
 html, body {
