@@ -5,6 +5,7 @@ import "react-grid-layout/css/styles.css";
 import "react-resizable/css/styles.css";
 import { useLayoutStore, type WidgetLayout } from "@/app/store/useLayoutStore";
 import { useWorkspaceStore, WORKSPACES } from "@/app/store/useWorkspaceStore";
+import { useMinimizeStore } from "@/app/store/useMinimizeStore";
 import { useClock } from "@/app/hooks/useClock";
 import { ClockWidget } from "@/app/components/widgets/ClockWidget";
 import { PomodoroWidget } from "@/app/components/widgets/PomodoroWidget";
@@ -32,17 +33,38 @@ const WIDGETS: Record<string, React.ReactNode> = {
 export function WidgetGrid() {
   const { layout, setLayout } = useLayoutStore();
   const { activeId } = useWorkspaceStore();
+  const { minimized, savedHeights, toggle, ensureMinimized } = useMinimizeStore();
   const { date } = useClock();
   const canvasRef = useRef<HTMLElement>(null);
   const [width, setWidth] = useState(1200);
 
   const activeWs = WORKSPACES.find((w) => w.id === activeId)!;
-  // Workspace with fixed layout uses its own; otherwise use user's saved layout
-  const activeLayout = activeWs.layout ?? layout;
-  // Filter to only visible widgets for this workspace
+  const baseLayout = activeWs.layout ?? layout;
   const visibleLayout = activeWs.visibleWidgets
-    ? activeLayout.filter((item) => activeWs.visibleWidgets!.includes(item.i))
-    : activeLayout;
+    ? baseLayout.filter((item) => activeWs.visibleWidgets!.includes(item.i))
+    : baseLayout;
+
+  // Apply workspace default minimized on switch
+  useEffect(() => {
+    if (activeWs.defaultMinimized?.length) {
+      const heights = Object.fromEntries(
+        activeWs.defaultMinimized.map((id) => {
+          const item = baseLayout.find((i) => i.i === id);
+          return [id, item?.h ?? 4];
+        })
+      );
+      ensureMinimized(activeWs.defaultMinimized, heights);
+    }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeId]);
+
+  // displayLayout: h=1 for minimized widgets
+  const displayLayout = useMemo(
+    () => visibleLayout.map((item) =>
+      minimized.includes(item.i) ? { ...item, h: 1 } : item
+    ),
+    [visibleLayout, minimized]
+  );
 
   useEffect(() => {
     if (!canvasRef.current) return;
@@ -54,23 +76,41 @@ export function WidgetGrid() {
     return () => ro.disconnect();
   }, []);
 
-  const gridItems = useMemo(
-    () =>
-      visibleLayout.map((item: WidgetLayout) => (
-        <div key={item.i}>
-          {WIDGETS[item.i]}
-        </div>
-      )),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [activeId, visibleLayout.map((i) => i.i).join(",")]
-  );
-
   const handleLayoutChange = (l: unknown) => {
-    // Only persist layout changes for workspaces that use the user's saved layout
     if (!activeWs.layout) {
-      setLayout(l as WidgetLayout[]);
+      // Restore real heights for minimized items before saving
+      const updated = (l as WidgetLayout[]).map((item) => {
+        if (minimized.includes(item.i) && savedHeights[item.i]) {
+          return { ...item, h: savedHeights[item.i] };
+        }
+        return item;
+      });
+      setLayout(updated);
     }
   };
+
+  const gridItems = useMemo(
+    () =>
+      displayLayout.map((item: WidgetLayout) => {
+        const isMin = minimized.includes(item.i);
+        // currentH is the real height (from baseLayout, not displayLayout)
+        const realH = visibleLayout.find((v) => v.i === item.i)?.h ?? item.h;
+        return (
+          <div key={item.i}>
+            {/* Clone widget content with minimize props injected via wrapper */}
+            <MinimizeWrapper
+              id={item.i}
+              isMinimized={isMin}
+              onToggle={() => toggle(item.i, isMin ? (savedHeights[item.i] ?? realH) : realH)}
+            >
+              {WIDGETS[item.i]}
+            </MinimizeWrapper>
+          </div>
+        );
+      }),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [activeId, minimized.join(","), displayLayout.map((i) => i.i).join(",")]
+  );
 
   return (
     <main ref={canvasRef} className={styles.canvas}>
@@ -80,7 +120,7 @@ export function WidgetGrid() {
       </div>
       <div className={styles.gridWrapper}>
         <GridLayout
-          layout={visibleLayout}
+          layout={displayLayout}
           width={width}
           gridConfig={{
             cols: 12,
@@ -97,5 +137,32 @@ export function WidgetGrid() {
         </GridLayout>
       </div>
     </main>
+  );
+}
+
+// Context bridge: passes minimize props down to any Card-based widget
+import React from "react";
+
+export const MinimizeContext = React.createContext<{
+  isMinimized: boolean;
+  onToggleMinimize: () => void;
+} | null>(null);
+
+function MinimizeWrapper({
+  id,
+  isMinimized,
+  onToggle,
+  children,
+}: {
+  id: string;
+  isMinimized: boolean;
+  onToggle: () => void;
+  children: React.ReactNode;
+}) {
+  void id;
+  return (
+    <MinimizeContext.Provider value={{ isMinimized, onToggleMinimize: onToggle }}>
+      {children}
+    </MinimizeContext.Provider>
   );
 }

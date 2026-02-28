@@ -52,9 +52,36 @@
   background: var(--accent);
 }
 
+.headerRight {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
 .actions {
   display: flex;
   gap: 6px;
+}
+
+.collapseChevron {
+  font-size: 10px;
+  color: var(--text-muted);
+  transition: transform 0.2s ease, color 0.15s;
+  display: inline-block;
+  line-height: 1;
+  user-select: none;
+}
+
+.chevronDown {
+  transform: rotate(180deg);
+}
+
+.chevronUp {
+  transform: rotate(0deg);
+}
+
+.header:hover .collapseChevron {
+  color: var(--text-dim);
 }
 
 .body {

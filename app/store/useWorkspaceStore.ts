@@ -21,9 +21,10 @@ const DEEP_WRITING_LAYOUT: WidgetLayout[] = [
 export interface WorkspaceConfig {
   id: string;
   name: string;
-  visibleWidgets: string[] | null; // null = todos
-  layout: WidgetLayout[] | null;   // null = usa layout salvo do usuário
+  visibleWidgets: string[] | null;
+  layout: WidgetLayout[] | null;
   hideSidebar: boolean;
+  defaultMinimized?: string[]; // widgets que começam minimizados neste workspace
 }
 
 export const WORKSPACES: WorkspaceConfig[] = [
@@ -40,6 +41,7 @@ export const WORKSPACES: WorkspaceConfig[] = [
     visibleWidgets: ["tasks", "pomodoro", "notes", "countdown", "clock", "habits"],
     layout: DEEP_WORK_LAYOUT,
     hideSidebar: false,
+    defaultMinimized: ["countdown", "clock", "habits"],
   },
   {
     id: "deep-writing",
