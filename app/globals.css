@@ -23,18 +23,18 @@
   --sans: var(--font-sans, sans-serif);
 }
 
-/* light mode */
+/* light mode — warm paper/cream, inspirado no Claude */
 [data-mode="light"] {
-  --bg: #f2f2f0;
+  --bg: #f9f7f4;
   --surface: #ffffff;
-  --surface2: #e8e8e6;
-  --border: #dcdcd8;
-  --border2: #c8c8c4;
-  --text: #1a1a1a;
-  --text-dim: #777;
-  --text-muted: #bbb;
-  --red: #d93636;
-  --amber: #c2700a;
+  --surface2: #f0ede8;
+  --border: #e5e1da;
+  --border2: #d4cfc7;
+  --text: #1a1917;
+  --text-dim: #8b8680;
+  --text-muted: #c4bfb8;
+  --red: #c0392b;
+  --amber: #b45309;
 }
 
 html, body {
