@@ -1,0 +1,800 @@
+/* ════════════════════════════════
+   CLOCK
+════════════════════════════════ */
+.clockTime {
+  font-family: var(--mono);
+  font-size: 42px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1;
+  letter-spacing: -2px;
+  margin-bottom: 8px;
+}
+
+.clockDate {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--text-dim);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* ════════════════════════════════
+   POMODORO
+════════════════════════════════ */
+.pomodoroInner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  padding: 8px 0 4px;
+}
+
+.pomoTime {
+  font-family: var(--mono);
+  font-size: 52px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: -3px;
+  line-height: 1;
+  margin-bottom: 6px;
+  text-shadow: 0 0 30px var(--accent-glow);
+}
+
+.pomoBreak {
+  color: var(--amber);
+  text-shadow: 0 0 30px rgba(245, 158, 11, 0.3);
+}
+
+.pomoLabel {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.pomoProgressWrap {
+  height: 2px;
+  background: var(--border);
+  width: 100%;
+  border-radius: 1px;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+.pomoProgressBar {
+  height: 100%;
+  border-radius: 1px;
+  transition: width 1s linear;
+}
+
+.pomoCycles {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.pomoCycleDot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--border2);
+  transition: background 0.2s;
+}
+
+.pomoCycleDone {
+  background: var(--accent);
+}
+
+.pomoControls {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.pomoBtn {
+  background: none;
+  border: 1px solid var(--border2);
+  color: var(--text-dim);
+  font-family: var(--mono);
+  font-size: 10px;
+  padding: 7px 18px;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.pomoBtn:hover {
+  border-color: var(--text-dim);
+  color: var(--text);
+}
+
+.pomoBtnPrimary {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-dim);
+}
+
+.pomoBtnPrimary:hover {
+  background: var(--accent-glow);
+}
+
+/* ════════════════════════════════
+   QUOTE
+════════════════════════════════ */
+.quoteText {
+  font-size: 13px;
+  font-style: italic;
+  color: var(--text);
+  line-height: 1.6;
+  margin-bottom: 10px;
+  font-weight: 400;
+}
+
+.quoteAuthor {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--text-dim);
+  text-transform: uppercase;
+}
+
+/* ════════════════════════════════
+   TASKS
+════════════════════════════════ */
+.taskInputRow {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 10px;
+  flex-shrink: 0;
+}
+
+.taskInput {
+  flex: 1;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 11px;
+  padding: 7px 10px;
+  border-radius: 3px;
+  outline: none;
+  transition: border-color 0.15s;
+  letter-spacing: 0.3px;
+  min-width: 0;
+}
+
+.taskInput:focus {
+  border-color: var(--border2);
+}
+
+.taskInput::placeholder {
+  color: var(--text-dim);
+}
+
+.prioSelect {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  color: var(--text-dim);
+  font-family: var(--mono);
+  font-size: 10px;
+  padding: 7px 6px;
+  border-radius: 3px;
+  outline: none;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.taskAddBtn {
+  background: var(--accent-dim);
+  border: 1px solid rgba(200, 244, 100, 0.3);
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 16px;
+  padding: 6px 12px;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: background 0.15s;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.taskAddBtn:hover {
+  background: var(--accent-glow);
+}
+
+.taskList {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  overflow-y: auto;
+  flex: 1;
+  min-height: 0;
+}
+
+.taskItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 3px;
+  border: 1px solid transparent;
+  transition: background 0.15s;
+}
+
+.taskItem:hover {
+  background: var(--surface2);
+  border-color: var(--border);
+}
+
+.taskCheck {
+  width: 14px;
+  height: 14px;
+  border: 1px solid var(--border2);
+  border-radius: 2px;
+  flex-shrink: 0;
+  transition: all 0.15s;
+  position: relative;
+  cursor: pointer;
+}
+
+.taskDone .taskCheck {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.taskDone .taskCheck::after {
+  content: '✓';
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #080808;
+  font-size: 9px;
+  font-weight: 700;
+  font-family: var(--mono);
+}
+
+.taskText {
+  flex: 1;
+  font-size: 12px;
+  color: var(--text);
+  letter-spacing: 0.2px;
+  font-weight: 500;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.taskDone .taskText {
+  text-decoration: line-through;
+  color: var(--text-dim);
+}
+
+.taskPrio {
+  font-family: var(--mono);
+  font-size: 8px;
+  padding: 2px 6px;
+  border-radius: 2px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+
+.prio_high {
+  background: rgba(255, 79, 79, 0.1);
+  color: var(--red);
+  border: 1px solid rgba(255, 79, 79, 0.2);
+}
+
+.prio_mid {
+  background: rgba(245, 158, 11, 0.1);
+  color: var(--amber);
+  border: 1px solid rgba(245, 158, 11, 0.2);
+}
+
+.prio_low {
+  background: var(--surface2);
+  color: var(--text-dim);
+  border: 1px solid var(--border);
+}
+
+.taskDel {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+  padding: 0 2px;
+  transition: color 0.15s;
+  font-family: var(--mono);
+  flex-shrink: 0;
+}
+
+.taskDel:hover {
+  color: var(--red);
+}
+
+.taskFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.taskCounter {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--text-dim);
+}
+
+.emptyTasks {
+  padding: 20px 0;
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--text-muted);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* ════════════════════════════════
+   HABITS
+════════════════════════════════ */
+.habitList {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1;
+  overflow-y: auto;
+  min-height: 0;
+}
+
+.habitItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 8px;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: background 0.15s;
+  border: 1px solid transparent;
+}
+
+.habitItem:hover {
+  background: var(--surface2);
+  border-color: var(--border);
+}
+
+.habitLeft {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.habitCheck {
+  width: 14px;
+  height: 14px;
+  border: 1px solid var(--border2);
+  border-radius: 2px;
+  flex-shrink: 0;
+  transition: all 0.2s;
+  position: relative;
+}
+
+.habitDone .habitCheck {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.habitDone .habitCheck::after {
+  content: '✓';
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #080808;
+  font-size: 9px;
+  font-weight: 700;
+  font-family: var(--mono);
+}
+
+.habitName {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text);
+  transition: color 0.15s;
+}
+
+.habitDone .habitName {
+  color: var(--text-dim);
+}
+
+.habitStreak {
+  font-family: var(--mono);
+  font-size: 9px;
+  color: var(--text-dim);
+  letter-spacing: 1px;
+}
+
+.habitHot {
+  color: var(--amber);
+}
+
+.habitsSummary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  font-family: var(--mono);
+  font-size: 9px;
+  color: var(--text-dim);
+  letter-spacing: 1.5px;
+  flex-shrink: 0;
+}
+
+.habitsBar {
+  flex: 1;
+  height: 3px;
+  background: var(--border);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.habitsBarFill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 2px;
+  transition: width 0.5s ease;
+}
+
+/* ════════════════════════════════
+   NOTES
+════════════════════════════════ */
+.notesTextarea {
+  width: 100%;
+  flex: 1;
+  background: none;
+  border: none;
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 11px;
+  line-height: 1.8;
+  resize: none;
+  outline: none;
+  letter-spacing: 0.2px;
+  min-height: 0;
+}
+
+.notesTextarea::placeholder {
+  color: var(--text-muted);
+}
+
+.notesFooter {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.notesCount {
+  font-family: var(--mono);
+  font-size: 9px;
+  color: var(--text-dim);
+  letter-spacing: 1px;
+}
+
+/* ════════════════════════════════
+   QUICK LINKS
+════════════════════════════════ */
+.qlList {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  overflow-y: auto;
+}
+
+.qlItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 8px;
+  border-radius: 3px;
+  border: 1px solid transparent;
+  transition: background 0.15s;
+}
+
+.qlItem:hover {
+  background: var(--surface2);
+  border-color: var(--border);
+}
+
+.qlLink {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  text-decoration: none;
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 500;
+  transition: color 0.15s;
+}
+
+.qlLink:hover {
+  color: var(--accent);
+}
+
+.qlFavicon {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  opacity: 0.8;
+}
+
+.qlAddForm {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 10px;
+  flex-shrink: 0;
+}
+
+.qlSaveBtn {
+  margin-top: 6px;
+  background: var(--accent-dim);
+  border: 1px solid rgba(200, 244, 100, 0.3);
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 9px;
+  padding: 6px 12px;
+  border-radius: 3px;
+  cursor: pointer;
+  letter-spacing: 2px;
+  transition: background 0.15s;
+}
+
+.qlSaveBtn:hover {
+  background: var(--accent-glow);
+}
+
+/* ════════════════════════════════
+   COUNTDOWN
+════════════════════════════════ */
+.cdForm {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  flex: 1;
+}
+
+.cdDisplay {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  gap: 10px;
+}
+
+.cdLabel {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: var(--text-dim);
+  text-transform: uppercase;
+}
+
+.cdTime {
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+  font-family: var(--mono);
+}
+
+.cdUnit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1;
+}
+
+.cdUnit small {
+  font-size: 8px;
+  color: var(--text-dim);
+  letter-spacing: 1px;
+  margin-top: 2px;
+  font-style: normal;
+}
+
+.cdSep {
+  font-size: 24px;
+  color: var(--text-dim);
+  margin: 0 2px;
+  align-self: flex-start;
+  margin-top: 2px;
+}
+
+.cdDone {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 3px;
+  color: var(--accent);
+}
+
+/* ════════════════════════════════
+   AMBIENT
+════════════════════════════════ */
+.ambientGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin-bottom: 12px;
+  flex: 1;
+}
+
+.ambientBtn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 10px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+  color: var(--text-dim);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.5px;
+  position: relative;
+}
+
+.ambientBtn:hover {
+  border-color: var(--border2);
+  color: var(--text);
+}
+
+.ambientActive {
+  border-color: var(--accent) !important;
+  color: var(--accent) !important;
+  background: var(--accent-dim) !important;
+}
+
+.ambientEmoji {
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.ambientLabel {
+  flex: 1;
+  text-align: left;
+}
+
+.ambientPlaying {
+  font-size: 8px;
+  color: var(--accent);
+}
+
+.ambientVolume {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.volLabel {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--text-dim);
+  flex-shrink: 0;
+}
+
+.volSlider {
+  flex: 1;
+  accent-color: var(--accent);
+  height: 2px;
+  cursor: pointer;
+}
+
+.volValue {
+  font-family: var(--mono);
+  font-size: 9px;
+  color: var(--text-dim);
+  width: 24px;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+/* ════════════════════════════════
+   FOCUS MODE
+════════════════════════════════ */
+.focusOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(8, 8, 8, 0.95);
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(4px);
+  animation: fadeSlideIn 0.2s ease;
+}
+
+.focusInner {
+  width: 90%;
+  max-width: 900px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.focusHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.focusLabel {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--text-dim);
+  text-transform: uppercase;
+}
+
+.focusClose {
+  background: none;
+  border: 1px solid var(--border2);
+  color: var(--text-dim);
+  font-family: var(--mono);
+  font-size: 9px;
+  padding: 4px 10px;
+  border-radius: 3px;
+  cursor: pointer;
+  letter-spacing: 2px;
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.focusClose:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.focusGrid {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 12px;
+  height: 60vh;
+}
+
+.focusPomo {
+  height: 100%;
+}
+
+.focusTasks {
+  height: 100%;
+}
