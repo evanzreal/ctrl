@@ -3,14 +3,14 @@ import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import type { WidgetLayout } from "./useLayoutStore";
 
-// Deep Work: foco em produtividade — sem quote/ambient/quicklinks
+// Deep Work: Tasks + Pomodoro no topo, Notes largo no meio, Countdown/Clock/Habits na base
 const DEEP_WORK_LAYOUT: WidgetLayout[] = [
-  { i: "clock",     x: 0, y: 0, w: 3, h: 3 },
-  { i: "countdown", x: 3, y: 0, w: 4, h: 3 },
-  { i: "pomodoro",  x: 7, y: 0, w: 5, h: 3 },
-  { i: "tasks",     x: 0, y: 3, w: 7, h: 6 },
-  { i: "habits",    x: 7, y: 3, w: 5, h: 6 },
-  { i: "notes",     x: 0, y: 9, w: 12, h: 4 },
+  { i: "tasks",     x: 0, y: 0,  w: 7,  h: 7  },
+  { i: "pomodoro",  x: 7, y: 0,  w: 5,  h: 7  },
+  { i: "notes",     x: 0, y: 7,  w: 12, h: 12 },
+  { i: "countdown", x: 0, y: 19, w: 4,  h: 4  },
+  { i: "clock",     x: 4, y: 19, w: 4,  h: 4  },
+  { i: "habits",    x: 8, y: 19, w: 4,  h: 4  },
 ];
 
 // Deep Writing: só o Notes, full canvas, sem sidebar
@@ -37,7 +37,7 @@ export const WORKSPACES: WorkspaceConfig[] = [
   {
     id: "deep-work",
     name: "Deep Work",
-    visibleWidgets: ["clock", "pomodoro", "tasks", "habits", "notes", "countdown"],
+    visibleWidgets: ["tasks", "pomodoro", "notes", "countdown", "clock", "habits"],
     layout: DEEP_WORK_LAYOUT,
     hideSidebar: false,
   },
